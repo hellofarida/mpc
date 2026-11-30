@@ -135,3 +135,16 @@
     @apply font-sans;
   }
 }
+/* On the map page (desktop) the nav floats over the map, right of the list panel. Done in CSS so it holds on the first
+   load too (the page path is not known to the nav until the page has hydrated in production). */
+@media (min-width: 48rem) {
+  body:has([data-home]) > header {
+    position: fixed;
+    left: 26.5rem;
+    right: 0.75rem;
+    top: 0.75rem;
+    border-width: 0;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+  }
+}

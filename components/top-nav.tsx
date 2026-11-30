@@ -23,14 +23,8 @@ export function TopNav({ about, involved }: { about: React.ReactNode; involved: 
     setOpen(false);
     setPanel(p);
   };
-  const home = path === "/"; // on the map page (desktop) the nav floats over the map, right of the list panel
-
   return (
-    <header
-      className={`sticky top-0 z-[1500] h-14 border-b bg-background ${
-        home ? "md:fixed md:left-[26.5rem] md:right-3 md:top-3 md:rounded-2xl md:border-0 md:shadow-xl" : ""
-      }`}
-    >
+    <header className="sticky top-0 z-[1500] h-14 border-b bg-background">
       <nav aria-label="Main" className="flex h-full w-full items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <span className="whitespace-nowrap font-heading text-base font-bold tracking-[-0.01em]">Melbourne Pollinator Corridor</span>
