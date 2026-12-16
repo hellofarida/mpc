@@ -1,13 +1,13 @@
 import { PlainCard as Card, PlainCardContent as CardContent, PlainCardHeader as CardHeader, PlainCardTitle as CardTitle } from "@/components/plain-card";
+import { MonthBars, type MonthCount } from "@/components/month-bars";
 import type { SiteFacts } from "@/lib/facts";
 import { GROUPS, GROUP_LABELS } from "@/lib/groups";
 
-export type MonthCount = { label: string; count: number };
+export type { MonthCount };
 
 /** Sightings at a glance, all worked out from the MPC iNaturalist data (see lib/facts.ts). */
 export function SiteStats({ facts, months }: { facts: SiteFacts; months: MonthCount[] }) {
   const maxGroup = Math.max(1, ...GROUPS.map((g) => facts.groupCounts[g]));
-  const maxMonth = Math.max(1, ...months.map((m) => m.count));
   const tile = (label: string, value: string | number) => (
     <div className="rounded-lg bg-muted p-4">
       <p className="text-xs text-muted-foreground">{label}</p>
@@ -57,20 +57,7 @@ export function SiteStats({ facts, months }: { facts: SiteFacts; months: MonthCo
 
             <div className="space-y-1">
               <p className="font-medium">Sightings by month</p>
-              <div className="flex h-16 items-end gap-1" role="img" aria-label="Sightings per month over the last 12 months">
-                {months.map((m) => (
-                  <div key={m.label} className="flex h-full flex-1 flex-col items-center justify-end" title={`${m.label}: ${m.count}`}>
-                    <span className="w-full rounded-t bg-primary" style={{ height: `${(100 * m.count) / maxMonth}%`, minHeight: m.count ? 2 : 0 }} />
-                  </div>
-                ))}
-              </div>
-              <div className="flex gap-1 text-[10px] text-muted-foreground">
-                {months.map((m) => (
-                  <span key={m.label} className="flex-1 text-center">
-                    {m.label[0]}
-                  </span>
-                ))}
-              </div>
+              <MonthBars months={months} />
             </div>
           </>
         )}

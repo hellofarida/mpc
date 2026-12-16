@@ -22,6 +22,7 @@ const SLIDE_MS = 200;
 
 export function Home({ sites, route, images, details }: { sites: Site[]; route: RouteFile; images: Record<string, SiteImage>; details: Record<string, ReactNode> }) {
   const [mode, setMode] = useState<Mode>("search");
+  const [mapOpen, setMapOpen] = useState(true); // phone layout: the map above the list can be folded away
   // Slide-out panels, oldest first. Opening another site slides the open panel back under the list as the new one slides out.
   const [layers, setLayers] = useState<Layer[]>([]);
   const top = layers[layers.length - 1];
@@ -178,7 +179,7 @@ export function Home({ sites, route, images, details }: { sites: Site[]; route: 
 
   return (
     <div data-home className="relative flex h-[calc(100dvh-3.5rem)] flex-col overflow-hidden md:h-dvh">
-      <aside className="order-2 flex min-h-0 flex-1 flex-col border-t bg-background md:absolute md:bottom-3 md:left-3 md:top-3 md:z-[1410] md:w-100 md:flex-none md:overflow-hidden md:rounded-2xl md:border-0 md:shadow-xl">
+      <aside className="order-3 flex min-h-0 flex-1 flex-col border-t bg-background md:absolute md:bottom-3 md:left-3 md:top-3 md:z-[1410] md:w-100 md:flex-none md:overflow-hidden md:rounded-2xl md:border-0 md:shadow-xl">
         <div className={`p-4 ${mode === "search" ? "border-b" : "pb-3"}`}>
           <div role="group" aria-label="Mode" className="relative grid grid-cols-2 gap-1 rounded-lg bg-muted p-1 font-heading text-base tracking-[-0.01em]">
             {/* The white pill slides across to the selected side. */}
@@ -305,7 +306,22 @@ export function Home({ sites, route, images, details }: { sites: Site[]; route: 
         </div>
       </aside>
 
-      <div className="relative order-1 h-[38%] shrink-0 md:absolute md:inset-0 md:order-2 md:h-auto">
+      <button
+        type="button"
+        aria-expanded={mapOpen}
+        aria-controls="map-area"
+        onClick={() => {
+          setMapOpen((o) => !o);
+          setTimeout(() => window.dispatchEvent(new Event("resize")), 320); // let the map re-measure itself once it has grown
+        }}
+        className="order-2 flex shrink-0 items-center justify-between border-t bg-background px-4 py-2.5 text-sm font-medium md:hidden"
+      >
+        {mapOpen ? "Hide map" : "Show map"}
+        <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-300 ${mapOpen ? "" : "rotate-180"}`}>
+          <path d="M5 12l5-5 5 5" />
+        </svg>
+      </button>
+      <div id="map-area" className={`relative order-1 shrink-0 overflow-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none md:absolute md:inset-0 md:order-2 md:h-auto md:overflow-visible ${mapOpen ? "h-[38%]" : "h-0"}`}>
         <SiteMap
           sites={sites}
           route={route}

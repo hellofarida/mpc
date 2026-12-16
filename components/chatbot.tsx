@@ -16,6 +16,7 @@ export function Chatbot({ siteId }: { siteId: string }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [turn, setTurn] = useState<Turn | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const last = useRef(0);
 
@@ -30,6 +31,7 @@ export function Chatbot({ siteId }: { siteId: string }) {
     last.current = Date.now();
     setNote(null);
     setBusy(true);
+    setPending(q);
     logEvent("question", { siteId });
     const started = performance.now();
     try {
@@ -51,6 +53,7 @@ export function Chatbot({ siteId }: { siteId: string }) {
       setTurn({ question: q, reply: { kind: "error" } });
     } finally {
       setBusy(false);
+      setPending(null);
     }
   }
 
@@ -77,7 +80,7 @@ export function Chatbot({ siteId }: { siteId: string }) {
         </Button>
       </form>
 
-      {!turn && (
+      {!turn && !pending && (
         <div className="flex flex-wrap gap-2">
           {EXAMPLES.map((ex) => (
             <Button key={ex} variant="outline" size="sm" disabled={busy} onClick={() => void ask(ex)}>
@@ -88,7 +91,21 @@ export function Chatbot({ siteId }: { siteId: string }) {
       )}
       {note && <p role="status" className="text-muted-foreground">{note}</p>}
 
-      {turn && (
+      {pending && (
+        <div role="status" aria-live="polite" className="space-y-2 rounded-lg border bg-muted p-3">
+          <p className="font-medium">{pending}</p>
+          <p className="flex items-center gap-1 text-muted-foreground">
+            Checking the sightings
+            <span aria-hidden="true" className="inline-flex gap-0.5">
+              {[0, 150, 300].map((d) => (
+                <span key={d} className="size-1 animate-bounce rounded-full bg-current motion-reduce:animate-none" style={{ animationDelay: `${d}ms` }} />
+              ))}
+            </span>
+          </p>
+        </div>
+      )}
+
+      {turn && !pending && (
         <div role="status" aria-live="polite" className="space-y-2 rounded-lg border bg-muted p-3">
           <p className="font-medium">{turn.question}</p>
           {turn.reply.kind === "error" && <p>Sorry, something went wrong. Please try again in a moment.</p>}

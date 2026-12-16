@@ -47,10 +47,11 @@ export function CheckInButton({ siteId, sites }: { siteId: string; sites: { id: 
       </Button>
       {open && (
         <Modal label="I'm here" onClose={() => setOpen(false)}>
+          {(close) => (
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
               <h2 className="text-lg font-semibold">I&apos;m here!</h2>
-              <Button variant="outline" size="sm" onClick={() => setOpen(false)}>
+              <Button variant="outline" size="sm" onClick={close}>
                 Close
               </Button>
             </div>
@@ -137,6 +138,7 @@ export function CheckInButton({ siteId, sites }: { siteId: string; sites: { id: 
           Anonymous: we save only the garden, how you came and the time.
         </p>
           </div>
+          )}
         </Modal>
       )}
     </>

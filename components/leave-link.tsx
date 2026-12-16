@@ -33,6 +33,7 @@ export function LeaveLink({
       </Button>
       {open && (
         <Modal label="Leaving the MPC guide" onClose={() => setOpen(false)}>
+          {(close) => (
           <div className="space-y-3">
             <h2 id="leave-title" className="text-base font-semibold">
               You&apos;re leaving the MPC guide
@@ -49,7 +50,7 @@ export function LeaveLink({
                 className={buttonVariants({ variant: "default" })}
                 onClick={() => {
                   onContinue?.();
-                  setOpen(false);
+                  close();
                 }}
               >
                 Continue
@@ -58,7 +59,7 @@ export function LeaveLink({
                 variant="outline"
                 onClick={() => {
                   logEvent("leave_cancel", { detail: destination.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) });
-                  setOpen(false);
+                  close();
                 }}
                 autoFocus
               >
@@ -66,6 +67,7 @@ export function LeaveLink({
               </Button>
             </div>
           </div>
+          )}
         </Modal>
       )}
     </>

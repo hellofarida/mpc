@@ -52,6 +52,12 @@ export function SiteTabs({ tabs }: { tabs: SiteTab[] }) {
   return (
     <div>
       <div role="tablist" aria-label="About this site" className="sticky top-0 z-10 mt-5 flex border-b bg-background">
+        {/* The underline slides to the active tab. */}
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 h-0.5 bg-primary transition-transform duration-200 ease-out motion-reduce:transition-none"
+          style={{ width: `${100 / tabs.length}%`, transform: `translateX(${100 * Math.max(0, tabs.findIndex((t) => t.id === active))}%)` }}
+        />
         {tabs.map((t, i) => (
           <button
             key={t.id}
@@ -67,8 +73,8 @@ export function SiteTabs({ tabs }: { tabs: SiteTab[] }) {
             tabIndex={active === t.id ? 0 : -1}
             onClick={() => setActive(t.id)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`flex-1 border-b-2 px-2 py-4 text-sm font-medium ${
-              active === t.id ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"
+            className={`flex-1 px-2 py-4 text-sm font-medium transition-colors duration-200 ${
+              active === t.id ? "text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {t.label}

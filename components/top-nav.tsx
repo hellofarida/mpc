@@ -46,13 +46,24 @@ export function TopNav({ about, involved }: { about: React.ReactNode; involved: 
           onClick={() => setOpen((o) => !o)}
           className="flex size-10 items-center justify-center rounded-md border md:hidden"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M4 4l12 12M16 4L4 16" /> : <path d="M3 5h14M3 10h14M3 15h14" />}
-          </svg>
+          {/* Three bars that turn into a cross and back. */}
+          <span aria-hidden="true" className="relative block size-5">
+            <span className={`absolute inset-x-0.5 top-1 h-0.5 rounded bg-current transition-transform duration-200 motion-reduce:transition-none ${open ? "translate-y-[5px] rotate-45" : ""}`} />
+            <span className={`absolute inset-x-0.5 top-[9px] h-0.5 rounded bg-current transition-opacity duration-200 motion-reduce:transition-none ${open ? "opacity-0" : ""}`} />
+            <span className={`absolute inset-x-0.5 top-[14px] h-0.5 rounded bg-current transition-transform duration-200 motion-reduce:transition-none ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
+          </span>
         </button>
       </nav>
-      {open && (
-        <ul id="main-menu" className="absolute inset-x-0 top-full divide-y border-b bg-background px-4 text-sm shadow-md md:hidden">
+      {/* The menu slides down from under the bar and back up. When closed it is invisible (after the slide) so it can't be tabbed to. */}
+      <div
+        className={`absolute inset-x-0 top-full overflow-hidden md:hidden ${open ? "visible" : "invisible transition-[visibility] delay-200"}`}
+      >
+        <ul
+          id="main-menu"
+          className={`divide-y border-b bg-background px-4 text-sm shadow-md transition-transform duration-200 ease-out motion-reduce:transition-none ${
+            open ? "translate-y-0" : "-translate-y-full"
+          }`}
+        >
           {LINKS.map((l) => (
             <li key={l.id}>
               <button type="button" className="block w-full py-3 text-left" onClick={() => show(l.id)}>
@@ -61,13 +72,15 @@ export function TopNav({ about, involved }: { about: React.ReactNode; involved: 
             </li>
           ))}
         </ul>
-      )}
+      </div>
       {panel && (
         <Modal label={panel === "about" ? "About" : "Get involved"} onClose={() => setPanel(null)}>
+          {(close) => (
+            <>
           <button
             type="button"
             aria-label="Close"
-            onClick={() => setPanel(null)}
+            onClick={close}
             className="float-right -mr-1 -mt-1 flex size-8 items-center justify-center rounded-full hover:bg-muted"
           >
             <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -75,6 +88,8 @@ export function TopNav({ about, involved }: { about: React.ReactNode; involved: 
             </svg>
           </button>
           {panel === "about" ? about : involved}
+            </>
+          )}
         </Modal>
       )}
     </header>
