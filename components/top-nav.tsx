@@ -56,11 +56,11 @@ export function TopNav({ about, involved }: { about: React.ReactNode; involved: 
       </nav>
       {/* The menu slides down from under the bar and back up. When closed it is invisible (after the slide) so it can't be tabbed to. */}
       <div
-        className={`absolute inset-x-0 top-full overflow-hidden md:hidden ${open ? "visible" : "invisible transition-[visibility] delay-200"}`}
+        className={`pointer-events-none absolute inset-x-0 top-full overflow-hidden pb-6 md:hidden ${open ? "visible" : "invisible transition-[visibility] delay-200"}`}
       >
         <ul
           id="main-menu"
-          className={`divide-y border-b bg-background px-4 text-sm shadow-md transition-transform duration-200 ease-out motion-reduce:transition-none ${
+          className={`pointer-events-auto divide-y border-b bg-background px-4 text-sm shadow-[0_12px_24px_-6px_rgb(0_0_0/0.3)] transition-transform duration-200 ease-out motion-reduce:transition-none ${
             open ? "translate-y-0" : "-translate-y-full"
           }`}
         >

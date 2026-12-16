@@ -312,16 +312,19 @@ export function Home({ sites, route, images, details }: { sites: Site[]; route: 
         aria-controls="map-area"
         onClick={() => {
           setMapOpen((o) => !o);
-          setTimeout(() => window.dispatchEvent(new Event("resize")), 320); // let the map re-measure itself once it has grown
+          requestAnimationFrame(() => window.dispatchEvent(new Event("resize"))); // covers reduced motion, where nothing slides
         }}
-        className="order-2 flex shrink-0 items-center justify-between border-t bg-background px-4 py-2.5 text-sm font-medium md:hidden"
+        className="order-1 flex shrink-0 items-center justify-between border-b bg-background px-4 py-2.5 text-sm font-medium md:hidden"
       >
         {mapOpen ? "Hide map" : "Show map"}
         <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-300 ${mapOpen ? "" : "rotate-180"}`}>
           <path d="M5 12l5-5 5 5" />
         </svg>
       </button>
-      <div id="map-area" className={`relative order-1 shrink-0 overflow-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none md:absolute md:inset-0 md:order-2 md:h-auto md:overflow-visible ${mapOpen ? "h-[38%]" : "h-0"}`}>
+      <div
+        id="map-area"
+        onTransitionEnd={(e) => e.target === e.currentTarget && window.dispatchEvent(new Event("resize"))} // the map re-measures itself once the slide has finished
+        className={`relative order-2 shrink-0 overflow-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none md:absolute md:inset-0 md:order-2 md:h-auto md:overflow-visible ${mapOpen ? "h-[38%]" : "h-0"}`}>
         <SiteMap
           sites={sites}
           route={route}
