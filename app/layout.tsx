@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans, Host_Grotesk } from "next/font/google";
 import "./globals.css";
 import { AboutContent } from "@/components/about-content";
 import { GetInvolvedContent } from "@/components/get-involved-content";
@@ -11,8 +11,8 @@ const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const hostGrotesk = Host_Grotesk({
+  variable: "--font-host-grotesk",
   subsets: ["latin"],
 });
 
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrumentSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${instrumentSans.variable} ${hostGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Tracker />

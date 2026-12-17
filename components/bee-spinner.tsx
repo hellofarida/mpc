@@ -44,7 +44,7 @@ export function BeeSpinner({ label = "Loading" }: { label?: string }) {
 
   return (
     <div role="status" className="flex flex-col items-center gap-2 p-6 text-muted-foreground">
-      <pre aria-hidden="true" className="font-heading text-sm leading-tight">
+      <pre aria-hidden="true" className="font-mono text-sm leading-tight">
         {frame(step)}
       </pre>
       <span className="font-heading text-xs">{label}…</span>
