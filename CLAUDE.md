@@ -12,6 +12,21 @@ They live in the Obsidian vault, not in this repo. Update them there, rather tha
 - Vault hub: `/Users/farida/Documents/Nonsense Container/Lewagon/Lewagon.md`
 - Flow diagram (Whimsical): https://whimsical.com/Vfuj36gzTJBeMNxXkZHXgz — the visitor-journey swimlane (Data, Visitor, App, Guardrails, AI) plus the garden summary pipeline. Re-export the PRD screenshots when it changes, flattened onto white (`magick in.png -background white -alpha remove -alpha off out.png`).
 
+## Working from another device (ask first)
+The vault documents above and the Figma file are not in this repo. On a new device or session, **ask the user for access before starting**, rather than guessing:
+- **Obsidian vault:** ask the user to add the `Nonsense Container/Lewagon` vault folder (at least `MPC - Melbourne Pollinator Corridor/`) as an additional working directory, or to paste the PRD / Tech stack / Roadmap. The paths above only exist on the original Mac.
+- **Figma file** `UtjNFGFfdhZiIS3jsfYoUW` (design system, components, desktop and phone screens; see CHANGELOG.md): ask the user to connect the Figma tools and confirm they are signed in with access to the file.
+- Conversation context, Claude memory (`~/.claude`) and the shared notes folders do not travel. Anything worth keeping goes in this file, CHANGELOG.md or the vault.
+- `.claude/launch.json` holds the dev-server config for the desktop app. Its `npm` path is specific to the original Mac; change it on a new machine.
+
+## Design in Figma (file key `UtjNFGFfdhZiIS3jsfYoUW`, one page)
+The site's real UI is the source of truth; the Figma file mirrors it, not the other way round. Update both when the UI changes in a way that matters.
+- **Variables:** Primitives, Color (Light + Dark; screens use Light), Spacing (4px base), Radius, Layout, Typography, Motion. Current site colours only: neutral greys, amber map pin, green selected pin and walking route, blue cycling route.
+- **Type:** headings Host Grotesk, body Instrument Sans, letter-spacing 0. Text styles are named Heading/…, Body/…, Stat/Value.
+- **Frames:** "Design system" (x=0), "Components" (x=1800, 15 component sets), desktop screens (1440x900, grid from x=3800, y=0), phone screens (375x812, from x=3800, y=3000).
+- **Building rules:** bind fills, strokes, radius, padding and gaps to variables; use text styles; add component properties before `combineAsVariants`; garden photos are grey placeholders (Figma cannot import the real ones); the stats, bars and month chart in the mock-ups are placeholder numbers sized to the BEE Gardens summary.
+- Only "You're leaving" uses the Dialog component. "I'm here", About and Get involved are plain frames styled like it (their content does not fit the Dialog's fixed layout).
+
 ## Golden path
 **User story:** As a nature enthusiast, I want to easily see a summary of the sites of the Melbourne Pollinator Corridor and create a route I can open in my maps app, so that I can visit more of the gardens in one trip and know what to look for at each.
 

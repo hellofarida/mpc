@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "mpc-dev", "runtimeExecutable": "/Users/farida/.nvm/versions/node/v26.13.1/bin/npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+  ]
+}
